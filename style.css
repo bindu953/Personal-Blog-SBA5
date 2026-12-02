@@ -1,0 +1,430 @@
+/* =========================================
+   GENERAL STYLING
+========================================= */
+
+/* Apply box sizing to all elements */
+* {
+    box-sizing: border-box;
+}
+
+/* Style the application body */
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background-color: aliceblue;
+    font-family: Arial, sans-serif;
+    color: #333;
+}
+
+/* Main application container */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Application heading */
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Application description */
+.description {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   CREATE POST FORM
+========================================= */
+
+/* Blog post form */
+#blogPostForm {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+/* Form groups */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Form labels */
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Input and textarea styling */
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+/* Textarea styling */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Input and textarea focus styling */
+input:focus,
+textarea:focus {
+    outline: 2px solid steelblue;
+    outline-offset: 2px;
+}
+
+/* Placeholder styling */
+input::placeholder,
+textarea::placeholder {
+    color: #888;
+}
+
+/* Form buttons container */
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* =========================================
+   BUTTON STYLING
+========================================= */
+
+/* Common styling for all buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Create Post button */
+#submitBtn {
+    background-color: steelblue;
+    color: white;
+    width: 180px;
+}
+
+/* Create Post button hover effect */
+#submitBtn:hover {
+    background-color: #315f85;
+}
+
+/* Keyboard focus styling for buttons */
+button:focus-visible {
+    outline: 2px solid steelblue;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   FORM VALIDATION
+========================================= */
+
+/* Validation error messages */
+.error-message {
+    display: block;
+    color: red;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* Invalid input styling */
+.invalid {
+    border: 2px solid red;
+}
+
+/* Valid input styling */
+.valid {
+    border: 2px solid green;
+}
+
+/* Invalid input focus styling */
+.invalid:focus {
+    outline-color: red;
+}
+
+/* Valid input focus styling */
+.valid:focus {
+    outline-color: green;
+}
+
+/* Validation summaries for both forms */
+#formError,
+#editFormError {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Success message styling */
+#statusMessage {
+    color: green;
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Hide empty messages to avoid unnecessary spacing */
+.error-message:empty,
+#statusMessage:empty {
+    display: none;
+}
+
+
+/* =========================================
+   BLOG POSTS DISPLAY SECTION
+========================================= */
+
+/* Blog posts section */
+.posts-section {
+    margin-top: 25px;
+}
+
+/* Blog posts section heading */
+.posts-section h2 {
+    color: #333;
+    margin-bottom: 10px;
+}
+
+/* Total number of blog posts */
+#postCount {
+    color: #666;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Remove default list styling */
+#postsList {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual blog post card */
+.blog-post {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+/* Blog post title */
+.post-title {
+    color: #333;
+    font-size: 22px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Blog post timestamp */
+.post-date {
+    color: #777;
+    font-size: 13px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+/* Blog post content */
+.post-content {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-bottom: 0;
+}
+
+/* Message displayed when no posts are available */
+.empty-message {
+    text-align: center;
+    color: #666;
+    background-color: white;
+    padding: 20px;
+    border: 1px dashed #aaa;
+    border-radius: 8px;
+}
+
+
+/* =========================================
+   EDIT AND DELETE BUTTONS
+========================================= */
+
+/* Edit and Delete buttons container */
+.post-buttons {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Edit button */
+.edit-btn {
+    background-color: steelblue;
+    color: white;
+    min-width: 80px;
+}
+
+/* Edit button hover effect */
+.edit-btn:hover {
+    background-color: #315f85;
+}
+
+/* Delete button */
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    min-width: 80px;
+}
+
+/* Delete button hover effect */
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+
+/* =========================================
+   EDIT POST MODAL WINDOW
+========================================= */
+
+/* Edit Post modal */
+#editModal {
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    margin: auto;
+    padding: 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: #333;
+    overflow-y: auto;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark background behind the modal */
+#editModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Edit Post modal heading */
+#editModalHeading {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Edit Post content textarea */
+#editPostContent {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Modal buttons container */
+.modal-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Update Post button */
+#updatePostBtn {
+    background-color: steelblue;
+    color: white;
+    min-width: 140px;
+}
+
+/* Update Post button hover effect */
+#updatePostBtn:hover {
+    background-color: #315f85;
+}
+
+/* Cancel button */
+#cancelEditBtn {
+    background-color: #6c757d;
+    color: white;
+    min-width: 100px;
+}
+
+/* Cancel button hover effect */
+#cancelEditBtn:hover {
+    background-color: #565e64;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+/* Responsive styling for mobile devices */
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    #blogPostForm {
+        padding: 15px;
+    }
+
+    .blog-post {
+        padding: 15px;
+    }
+
+    .post-title {
+        font-size: 20px;
+    }
+
+    #submitBtn {
+        width: 100%;
+    }
+
+    /* Adjust modal size on mobile devices */
+    #editModal {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #editModalHeading {
+        font-size: 22px;
+    }
+
+    /* Display buttons in full width on mobile */
+    .post-buttons button,
+    .modal-buttons button {
+        width: 100%;
+    }
+
+}

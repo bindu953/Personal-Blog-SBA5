@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+    <title>Personal Blog Platform</title>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Application heading -->
+        <header>
+            <h1>Personal Blog Platform</h1>
+
+            <p class="description">
+                A place to share your thoughts, ideas and experiences.
+            </p>
+        </header>
+
+
+        <form id="blogPostForm" novalidate>
+
+            <!-- Post Title -->
+            <div class="form-group">
+
+                <label for="postTitle">Post Title:</label>
+                <input type="text" name="postTitle" id="postTitle" placeholder="Post Title"
+                    aria-describedby="postTitleError">
+
+                <span class="error-message" id="postTitleError" aria-live="polite">
+                </span>
+
+            </div>
+
+            <!-- Post content -->
+            <div class="form-group">
+
+                <label for="postContent">Post Content:</label>
+
+                <textarea name="postContent" id="postContent" rows="6" placeholder="Write your blog post here..."
+                    aria-describedby="postContentError"></textarea>
+
+                <span class="error-message" id="postContentError" aria-live="polite">
+                </span>
+
+            </div>
+
+            <!-- Form validation summary -->
+            <p id="formError" class="error-message" role="alert"></p>
+
+            <!-- Form buttons -->
+            <div class="form-buttons">
+
+                <button type="submit" id="submitBtn">
+                    Create Post
+                </button>
+
+                <!-- <button type="button" id="cancelBtn" hidden>
+                        Cancel
+                    </button> -->
+
+            </div>
+
+            <!-- Success or storage messages -->
+            <p id="statusMessage" role="status"></p>
+
+        </form>
+
+        <!-- Blog posts display section -->
+        <section class="posts-section">
+
+            <h2>My Blog Posts</h2>
+
+            <p id="postCount"></p>
+
+            <ul id="postsList"></ul>
+
+        </section>
+
+        <!-- Edit Blog Post Modal -->
+        <dialog id="editModal" aria-labelledby="editModalHeading">
+
+            <h2 id="editModalHeading">Edit Blog Post</h2>
+
+            <form id="editPostForm" novalidate>
+
+                <!-- Edit Post Title -->
+                <div class="form-group">
+
+                    <label for="editPostTitle">Post Title:</label>
+
+                    <input type="text" id="editPostTitle" name="editPostTitle" aria-describedby="editPostTitleError">
+
+                    <span class="error-message" id="editPostTitleError" aria-live="polite"></span>
+
+                </div>
+
+                <!-- Edit Post Content -->
+                <div class="form-group">
+
+                    <label for="editPostContent">Post Content:</label>
+
+                    <textarea id="editPostContent" name="editPostContent" rows="6"
+                        aria-describedby="editPostContentError"></textarea>
+
+                    <span class="error-message" id="editPostContentError" aria-live="polite"></span>
+
+                </div>
+
+                <!-- Edit form validation summary -->
+                <p id="editFormError" class="error-message" role="alert"></p>
+
+                <!-- Modal buttons -->
+                <div class="modal-buttons">
+
+                    <button type="submit" id="updatePostBtn">
+                        Update Post
+                    </button>
+
+                    <button type="button" id="cancelEditBtn">
+                        Cancel
+                    </button>
+
+                </div>
+
+            </form>
+
+        </dialog>
+
+    </main>
+
+</body>
+
+</html>
