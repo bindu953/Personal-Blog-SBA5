@@ -270,39 +270,29 @@ button:focus-visible {
    EDIT AND DELETE BUTTONS
 ========================================= */
 
-/* Edit and Delete buttons container */
-.post-buttons {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-/* Edit button */
-.edit-btn {
-    background-color: steelblue;
-    color: white;
-    min-width: 80px;
-}
-
-/* Edit button hover effect */
-.edit-btn:hover {
-    background-color: #315f85;
-}
-
-/* Delete button */
+.edit-btn,
 .delete-btn {
-    background-color: #dc3545;
-    color: white;
-    min-width: 80px;
+    background-color: transparent;
+    font-size: 20px;
+    padding: 8px;
+    min-width: 40px;
 }
 
-/* Delete button hover effect */
+.edit-btn {
+    color: steelblue;
+}
+
+.edit-btn:hover {
+    background-color: #e3eef7;
+}
+
+.delete-btn {
+    color: #dc3545;
+}
+
 .delete-btn:hover {
-    background-color: #b02a37;
+    background-color: #fce8e8;
 }
-
 
 /* =========================================
    EDIT POST MODAL WINDOW

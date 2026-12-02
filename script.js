@@ -295,7 +295,9 @@ function renderPosts() {
         // Create Edit button
         const editButton = document.createElement("button");
 
-        editButton.textContent = "Edit";
+        editButton.innerHTML = '<i class="fa-solid fa-pen-to-square"></i>';
+
+        editButton.title = "Edit Post";
 
         editButton.type = "button";
 
@@ -306,13 +308,17 @@ function renderPosts() {
         // Create Delete button
         const deleteButton = document.createElement("button");
 
-        deleteButton.textContent = "Delete";
+        deleteButton.innerHTML = '<i class="fa-solid fa-trash"></i>';
 
         deleteButton.type = "button";
 
         deleteButton.classList.add("delete-btn");
 
         deleteButton.dataset.action = "delete";
+
+        deleteButton.title = "Delete Post";
+
+        deleteButton.setAttribute("aria-label", "Delete Post");
 
         // Append buttons to the button container
         buttonContainer.appendChild(editButton);
