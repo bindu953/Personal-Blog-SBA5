@@ -28,13 +28,18 @@ form validation, and data persistence using localStorage.
 - Dynamically display blog posts.
 - Generate a unique ID for each post using `crypto.randomUUID()`.
 - Display the creation date and time of each post.
-- Dynamically create Edit and Delete buttons for each post.
+- Dynamically create Edit and Delete icon buttons for each post.
 - Edit existing blog posts using a modal window.
 - Cancel editing without modifying the original post.
 - Confirm deletion before removing a blog post.
 - Display the total number of blog posts.
 - Display a message when no blog posts are available.
-- Provide custom validation error messages.
+- Display custom validation errors for individual fields.
+- Display a detailed summary of validation errors.
+- Dynamically update the error summary when errors are corrected.
+- Reset previous validation styling and error messages when the user starts modifying a Create Post field.
+- Display success messages after creating, updating, and deleting posts.
+- Clear previous success messages when the user starts entering a new blog post.
 - Display success messages after creating, updating, and deleting posts.
 - Save and retrieve blog posts using localStorage.
 - Provide a responsive layout for desktop and mobile devices.
@@ -42,19 +47,25 @@ form validation, and data persistence using localStorage.
 ## Form Validation
 
 Both the Create Post form and the Edit Post form use the HTML5 
-Constraint Validation API along with custom JavaScript validation.
+Constraint Validation API and custom JavaScript validation.
 
-The following validation rules are implemented:
-
-- Post title is required.
-- Post title must contain at least 5 characters.
-- Post content is required.
-- Post content must contain at least 50 characters.
-- Empty inputs and whitespace-only inputs are not accepted.
-- Invalid fields are highlighted with a red border.
-- Valid fields are highlighted with a green border.
-- Custom error messages are displayed below invalid fields.
-- A validation summary is displayed when form submission fails.
+- The title is required and must contain at least 5 characters.
+- The content is required and must contain at least 50 characters.
+- Empty and whitespace-only inputs are not accepted.
+- Individual fields are validated when the user leaves the field 
+  using the blur event.
+- Both fields are validated when the form is submitted.
+- Invalid fields display a red border and a custom error message.
+- Valid fields display a green border.
+- Invalid submissions display a detailed error summary containing 
+  the actual validation messages from the title and content fields.
+- The error summary is updated when individual validation errors 
+  are corrected and cleared when both fields are valid.
+- Previous validation styling and individual error messages are 
+  cleared when the user starts modifying a Create Post field.
+- Validation is not performed on every keystroke.
+- Reusable functions are used to reduce duplicate validation code 
+  and manage form error summaries.
 
 ## Project Structure
 
@@ -87,7 +98,9 @@ Personal-Blog-Platform/
 5. Select **Open with Live Server**.
 6. The application will open in the browser.
 
-No additional JavaScript libraries or dependencies are required.
+No additional JavaScript libraries or package installations are 
+required. Font Awesome icons are loaded through a CDN and require 
+an internet connection.
 
 ## How to Use the Application
 
@@ -187,6 +200,14 @@ The following test cases are used to verify the application.
 | Refresh after creating a post | Created post remains available. |
 | Refresh after updating a post | Updated values remain available. |
 | Refresh after deleting a post | Deleted post does not reappear. |
+| Submit both fields with invalid values | The error summary displays both validation messages. |
+| Submit with only one invalid field | The error summary displays only the invalid field message. |
+| Correct one invalid field and leave the field | The corrected field's error is removed from the summary. |
+| Correct both invalid fields and leave the fields | The error summary disappears. |
+| Leave the field with a valid value | The field displays a green border. |
+| Start entering a new post after successful creation | The previous success message disappears. |
+| Start entering a new post after updating or deleting a post | The previous success message disappears. |
+| Submit invalid values in the Edit Post modal | Individual validation messages and a detailed error summary are displayed. |
 
 ## Reflection
 
@@ -208,7 +229,11 @@ when the user clicked the dynamically created Edit button. I also
 needed to make sure that the correct blog post was selected for 
 editing and deleting.
 
-Another challenge was managing validation for both the Create Post 
+Another challenge was displaying a detailed validation error summary 
+instead of a generic error message. I wanted the summary to display 
+the actual validation messages from both the title and content fields.
+
+One more challenge was managing validation for both the Create Post 
 form and the Edit Post form without repeating the same code.
 
 I also encountered issues with previous success messages and form 
@@ -217,21 +242,35 @@ or corrected values.
 
 ### 3. How did you overcome these challenges?
 
-I used unique IDs and custom data attributes to identify individual 
-blog posts. I implemented event delegation to handle the dynamically 
-created Edit and Delete buttons using a single event listener.
+### 3. How did I solve these challenges?
 
-I resolved the modal opening issue by correcting the event delegation 
-logic and adding the missing `resetEditForm()` function.
+I used unique IDs and data attributes to identify individual posts. 
+I used event delegation to handle the dynamically created Edit and 
+Delete buttons. I corrected the event listener and added the missing 
+modal reset function.
 
 I created a reusable `validateField()` function to reduce duplicate 
-validation code between the Create and Edit forms.
+validation code between the Create and Edit Post forms.
 
-I also learned how to use input and blur events to manage outdated 
-success messages and validation summaries.
+To display a detailed error summary, I created a reusable 
+`displayFormErrorSummary()` function that collects individual 
+validation messages into an array and dynamically creates an 
+unordered list using DOM manipulation.
 
-Using `JSON.stringify()` and `JSON.parse()` helped me understand how 
-to save and retrieve blog post objects using localStorage.
+I used blur events to validate individual fields and update the 
+error summary when validation errors were corrected.
+
+I also created a reusable `resetFieldValidation()` function to clear 
+previous custom validation errors, individual error messages, and 
+validation styling when the user starts modifying a Create Post field.
+
+Additionally, I used input event listeners to clear previous success 
+messages when the user starts entering a new blog post.
+
+These improvements helped me understand the difference between 
+validating user input and managing previous validation states. 
+They also helped me improve code reusability and the overall user 
+experience.
 
 ### 4. What improvements would you make if given more time?
 
