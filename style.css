@@ -168,11 +168,47 @@ button:focus-visible {
 }
 
 /* Validation summaries for both forms */
+/* Form validation error summary */
 #formError,
 #editFormError {
-    text-align: center;
-    font-weight: bold;
+    background-color: #fff2f2;
+    color: #c62828;
+    border: 1px solid #dc3545;
+    border-left: 4px solid #dc3545;
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin: 15px 0;
+    text-align: left;
+    font-size: 14px;
 }
+
+/* Error summary heading */
+.error-summary-heading {
+    font-weight: bold;
+    margin: 0 0 8px;
+}
+
+/* Error summary list */
+#formError ul,
+#editFormError ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style-type: disc;
+}
+
+/* Individual error messages */
+#formError li,
+#editFormError li {
+    margin-bottom: 5px;
+    line-height: 1.5;
+}
+
+/* Hide the summary when there are no errors */
+#formError:empty,
+#editFormError:empty {
+    display: none;
+}
+
 
 /* Success message styling */
 #statusMessage {

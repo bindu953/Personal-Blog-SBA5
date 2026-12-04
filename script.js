@@ -379,29 +379,110 @@ function clearFormSummary(titleInput, contentInput, errorSummary) {
     }
 
 }
-// Validate Create Post title
+
+// Function to display a summary of form validation errors
+function displayFormErrorSummary(
+    titleError,
+    contentError,
+    errorSummary
+) {
+
+    // Clear the previous validation summary
+    errorSummary.innerHTML = "";
+
+    // Create an array to store error messages
+    const errors = [];
+
+    // Add title error if it exists
+    if (titleError.textContent !== "") {
+
+        errors.push(titleError.textContent);
+
+    }
+
+    // Add content error if it exists
+    if (contentError.textContent !== "") {
+
+        errors.push(contentError.textContent);
+
+    }
+
+    // Stop if there are no errors
+    if (errors.length === 0) {
+
+        return;
+
+    }
+
+    // Create the summary heading
+    const summaryHeading = document.createElement("p");
+
+    summaryHeading.textContent =
+        "Please correct the following errors:";
+
+    summaryHeading.classList.add("error-summary-heading");
+
+    // Create an unordered list
+    const errorList = document.createElement("ul");
+
+    // Loop through all validation errors
+    errors.forEach(error => {
+
+        // Create a list item
+        const errorItem = document.createElement("li");
+
+        // Assign the error message
+        errorItem.textContent = error;
+
+        // Append the error to the list
+        errorList.appendChild(errorItem);
+
+    });
+
+    // Append heading to the error summary
+    errorSummary.appendChild(summaryHeading);
+
+    // Append error list to the error summary
+    errorSummary.appendChild(errorList);
+
+}
+
+// Validate title when the user leaves the input field
 inputPostTitle.addEventListener("blur", function () {
 
+    // Validate the post title
     validatePostTitle();
 
-    clearFormSummary(
-        inputPostTitle,
-        inputPostContent,
-        formError
-    );
+    // Update the summary if it is already displayed
+    if (formError.textContent !== "") {
+
+        displayFormErrorSummary(
+            postTitleError,
+            postContentError,
+            formError
+        );
+
+    }
 
 });
 
-// Validate Create Post content
+
+// Validate content when the user leaves the textarea
 inputPostContent.addEventListener("blur", function () {
 
+    // Validate the post content
     validatePostContent();
 
-    clearFormSummary(
-        inputPostTitle,
-        inputPostContent,
-        formError
-    );
+    // Update the summary if it is already displayed
+    if (formError.textContent !== "") {
+
+        displayFormErrorSummary(
+            postTitleError,
+            postContentError,
+            formError
+        );
+
+    }
 
 });
 
@@ -410,24 +491,33 @@ inputEditPostTitle.addEventListener("blur", function () {
 
     validateEditPostTitle();
 
-    clearFormSummary(
-        inputEditPostTitle,
-        inputEditPostContent,
-        editFormError
-    );
+    if (editFormError.textContent !== "") {
+
+        displayFormErrorSummary(
+            editPostTitleError,
+            editPostContentError,
+            editFormError
+        );
+
+    }
 
 });
+
 
 // Validate Edit Post content
 inputEditPostContent.addEventListener("blur", function () {
 
     validateEditPostContent();
 
-    clearFormSummary(
-        inputEditPostTitle,
-        inputEditPostContent,
-        editFormError
-    );
+    if (editFormError.textContent !== "") {
+
+        displayFormErrorSummary(
+            editPostTitleError,
+            editPostContentError,
+            editFormError
+        );
+
+    }
 
 });
 
@@ -595,8 +685,11 @@ editPostForm.addEventListener("submit", function (event) {
     // Stop submission if validation fails
     if (!isTitleValid || !isContentValid) {
 
-        editFormError.textContent =
-            "Please correct the above errors before updating the post.";
+        displayFormErrorSummary(
+            editPostTitleError,
+            editPostContentError,
+            editFormError
+        );
 
         return;
 
@@ -649,8 +742,12 @@ blogPostsForm.addEventListener("submit", function (event) {
     // Stop submission if validation fails
     if (!isPostTitleValid || !isPostContentValid) {
 
-        formError.textContent =
-            "Please correct the above errors before creating a post.";
+        // Display summary of validation errors
+        displayFormErrorSummary(
+            postTitleError,
+            postContentError,
+            formError
+        );
 
         return;
 
